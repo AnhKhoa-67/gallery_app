@@ -1,0 +1,254 @@
+You are a senior fullstack engineer.
+
+Your task is to build a COMPLETE, RUNNABLE fullstack web application called **Gallery App** using:
+
+* Backend: FastAPI (Python)
+* Frontend: ReactJS (Vite or Create React App)
+* Database: SQLite
+* Authentication: JWT
+
+The application is a personal image gallery where users can upload and manage their own photos.
+
+---
+
+# 🎯 CORE REQUIREMENTS
+
+## 1. Authentication
+
+Implement full authentication system:
+
+### Register
+
+* username
+* email
+* password (hashed with bcrypt)
+
+### Login
+
+* login via username or email
+* return JWT access token
+
+### Security
+
+* use JWT authentication
+* protect all photo APIs
+* only authenticated users can access their data
+
+---
+
+## 2. Database Design
+
+### User table
+
+* id (int, primary key)
+* username (unique)
+* email (unique)
+* password (hashed)
+
+### Photo table
+
+* id (int, primary key)
+* title (string)
+* description (string)
+* image_url (string)
+* uploaded_at (datetime)
+* user_id (foreign key)
+
+Relationship:
+
+* One user → many photos
+
+---
+
+## 3. Backend (FastAPI)
+
+Build REST API with clean structure:
+
+### Auth APIs
+
+* POST /auth/register
+* POST /auth/login
+
+### Photo APIs (require JWT)
+
+* POST /photos → upload image
+* GET /photos → list current user's photos (with optional search)
+* GET /photos/{id} → get photo detail
+* PUT /photos/{id} → update title + description
+* DELETE /photos/{id} → delete photo
+
+---
+
+## 4. File Upload
+
+* Accept image files (jpg, png, jpeg, webp)
+* Save files to `/uploads` directory
+* Store file path in database
+* Validate file type and size
+
+---
+
+## 5. Authorization Rules
+
+* Users can ONLY access their own photos
+* Users can ONLY edit/delete their own photos
+
+---
+
+## 6. Frontend (ReactJS)
+
+Build a clean UI with the following pages:
+
+### Pages
+
+1. Register Page
+2. Login Page
+3. Gallery Page (list photos)
+4. Upload Page
+5. Photo Detail Page
+6. Edit Photo Page
+
+---
+
+### Features
+
+#### Gallery Page
+
+* grid of images
+* show title + thumbnail
+* search by title
+* buttons: View / Edit / Delete
+
+#### Upload Page
+
+* upload image file
+* preview before upload
+* input title + description
+
+#### Photo Detail Page
+
+* large image
+* full info
+
+#### Edit Page
+
+* edit title + description
+
+---
+
+## 7. Frontend Architecture
+
+Use:
+
+* React Router
+* Axios for API calls
+* Context API for auth state
+
+Store JWT in:
+
+* localStorage
+
+---
+
+## 8. Project Structure
+
+### Backend
+
+Organize clearly:
+
+* models
+* schemas
+* routes
+* services
+* utils
+* uploads
+
+### Frontend
+
+Organize clearly:
+
+* pages
+* components
+* api
+* context
+
+---
+
+## 9. Validation
+
+### Backend validation:
+
+* email format
+* password length >= 6
+* file type check
+
+### Frontend validation:
+
+* required fields
+* basic error messages
+
+---
+
+## 10. UX Requirements
+
+* show loading states
+* show success/error messages
+* confirm before delete
+
+---
+
+## 11. Deliverables
+
+You MUST output:
+
+1. Full backend code (FastAPI)
+2. Full frontend code (React)
+3. Folder structure
+4. Instructions to run:
+
+   * backend
+   * frontend
+
+---
+
+## 12. Coding Quality
+
+* Clean code
+* Use async/await
+* Use Pydantic schemas
+* Separate business logic into services
+* Use SQLAlchemy ORM
+
+---
+
+## 13. Bonus (if possible)
+
+* Pagination for photo list
+* Image preview before upload
+* Responsive UI
+
+---
+
+# ⚠️ IMPORTANT RULES
+
+* DO NOT skip any feature
+* DO NOT give partial code
+* DO NOT give pseudo code
+* Code must be directly runnable
+* Clearly separate backend and frontend
+* Include requirements.txt and package.json
+
+---
+
+# 🎯 FINAL OUTPUT FORMAT
+
+Provide:
+
+1. Backend code (multiple files)
+2. Frontend code (multiple files)
+3. Run instructions
+4. Example API usage
+
+---
+
+Start now.
