@@ -6,11 +6,15 @@ venv/
 .env
 
 # Database
-backend/gallery.db
+*.db
+gallery.db
+backend/*.db
 
 # Uploads
-backend/uploads/*
-!backend/uploads/.gitkeep
+uploads/
+backend/uploads/
+**/uploads/*
+!**/uploads/.gitkeep
 
 # Node
 node_modules/
